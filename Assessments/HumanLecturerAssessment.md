@@ -19,3 +19,29 @@
 ## Task 4
 - Awarded: 2b
 - Commentary: good analysis, with nice visualisations and discussion of limitations; I appreciate the extra model comparison; for statistical tests, consider also enlisting parametric tests
+
+# Week 04 Requirements
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 5b
+- Commentary: nice that you organize code into several files; great that you use cache, including the rationale and run-time comparison; cool that you recognize deterministically performable steps and semantic-related steps to be delegated to LLMs; TF-IDF-based conflict/duplicate/... detection is a great idea; deterministic priority detection really stands out; merging over discarding duplicates is a nice touch; grouping candidates, splitting if a group is large, and the glossary for consistency, icluding the paralelism form a cool mechanism together; the design decisions in report are very good and much appreciated; the results and limitations section at the end of the document are very good; did you actually hand-pick all 55 requirements by hand? that level of dedication is rare, and this is how prototypes should ideally be validated; 'Model na embeddingy nie je medzi povolenými modelmi' - it was originally presumed no one would need, you could always use a small local embedder, but I understand this reasoning, it is a very nice idea to use and I will enable this in further iterations/assignments of this course, thank you; 'shortness' of blacklist in your case is reflective of your network dismissing non-sensical items right away, whereas some approaches identify anything as a candidate, then later dismiss it - you approach's upside is less token consumption and inference time, the other approach's upside is transparency and easier auditing if intermediate results are persisted in files; authority is a nice, unique touch - concrete values can be calibrated across a few corpora or by an expert, and then it can serve as a very useful tool for weighing findings e.g. in case of conflicts; nice use of concurrency, batching, iteration cap; careful about restricting input file extensions - you might miss important documents in a different corpus; deterministic, heuristical priority detection is nice (maybe I duplicate this remark, first I look into report then into code, so sorry if this happens); some extra features of the output document I'd like to highlight - AI generation remark, glossary, priority evidence, quotation of source documents, grouping into areas (this should also be a field of requirements, because when I look a specific requirement, I have to scroll upwards to learn its area, and I might miss a heading), careful about including category in ID - it makes it difficult to move an item to different area during audit, reverse traceability matrix is nice, as are open issues and generation report
+- Breakdown:
+
+| SPEC | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| ANS1. At least 3 agentic (LLM-invoking) nodes | Yes | 0.4 | |
+| ANS2. At least 1 deterministic (non-AI) node | Yes | 0.4 | |
+| ANS3. At least 1 feedback loop | Yes | 0.4 | |
+| ANS4. At least 3 different LLM models | Yes | 0.4 | |
+| ANS5. Implemented in Python's LangGraph framework | Yes | 0.4 | |
+| OS1. Single structured document | Yes | 0.33 | |
+| OS2. Unique identification of each requirement | Yes | 0.33 | |
+| OS3. No (semantically) duplicate requirements | Yes | 0.33 | |
+| OS4. Tracing - for each requirement, from which input documents was it derived? | Yes | 0.33 | |
+| OS5. Each requirement should have a short descriptive name and a paragraph-long explanation | Yes | 0.33 | |
+| OS6. Each requirement should have assigned its priority; priority scale should be explained in the document | Yes | 0.33 | |
+| OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
+| OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
+| OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
