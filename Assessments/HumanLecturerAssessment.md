@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: you followed a very nice clear structure - comprehensive requirement analysis, architectural drafts, and then comprehenive detailed comparison; you went into impressive depth when inquiring about details of architectures, my fave is the edge case of seasonal spike in users; careful about drowning in details (too early) - they may help you validate the proposed architecture(s), but with too many, you may lose the overall vision
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: nice inquisitive re-iterations on the ADR; I appreciate the discussion on concrete ADR formats; highly structured and detailed, love the inclusion of TLDR, the decision is adequately explicitly justified; very good tracing of different artifacts; extra sections like Confirmation and Related Decisions are great additions
+
+## Task 3
+- Awarded: 2b
+- Commentary: again, the report is very structured and detailed; when employing a skill, you should be able to avoid many hurdles and obstacles encountered on the first try of a task; in your case, the model reasoned longer, performed more actions, so absolute time is worse; you mention asking a lot of questions on the run with skill, therefore you wrote same/higher amount of prompts - in this case, I take it you interacted with LLM the same but about more useful and interesting topics? if so, that seems like an improvement, right?; the count of words typed by you is the selling point here - you had to spend much less effort doing obvious stuff; great that you identified two atomic activities, hence making two skills rather than one; also great that you feature extra files for them - they could also be runnable codes and stuff like that; the described workflows are nicely detailed, checklists and quality controls are defined in additional files; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
