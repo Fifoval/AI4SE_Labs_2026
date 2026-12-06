@@ -1,0 +1,114 @@
+{
+  "scale": "0-10, how well the answer matches and solves the problem compared with the reference answer in data/answers/",
+  "model": "claude-sonnet-5-5",
+  "ratings": {
+    "q1": {
+      "task1_basic": {
+        "score": 7,
+        "reason": "Spravne nasiel pricinu (HeraldServlet vytvara provider cez newInstance mimo Springu). Riesenie so statickym polom funguje, ale je dost hacky a alternativa s ApiConfig je nejasna. SpringBeanAutowiringSupport zo vzoru chyba."
+      },
+      "task2_rude": {
+        "score": 8,
+        "reason": "Nasiel setDragonRider a navrhol cistejsie riesenie cez ServletRegistrationBean. Pridal aj uzitocne upozornenie, ze bean nema store. Na otazku je to trochu dlhe."
+      },
+      "task3_agentsmd": {
+        "score": 8,
+        "reason": "Pricina je spravne. Podtrieda servletu so setDragonRider a ContextLoaderListener je pekne riesenie a druha moznost cez ApplicationContextAware sa blizi vzoru. Chyba SpringBeanAutowiringSupport."
+      },
+      "task4_grep": {
+        "score": 8,
+        "reason": "Pricina je spravne. Riesenie (vytiahnut bean z ApplicationContext v getDragonRider) je najblizsie vzoru, odpoved je strucna a uvadza zdroje. Alternativu s ApiConfig sam neoveril."
+      }
+    },
+    "q2": {
+      "task1_basic": {
+        "score": 6,
+        "reason": "Prefix tabuliek pre kazdu aplikaciu a ClientFilterStrategy su pouzitelne napady, ale nie je to riesenie zo vzoru (vlastna strategia s grantedApplications). Pouziva neexistujuce metody isEnabled() a ToggleContext.put()."
+      },
+      "task2_rude": {
+        "score": 7,
+        "reason": "Po kritike opravil neexistujuce metody na check() a putString() a prefix nastavil na vsetky tri store. Vlastnu strategiu zo vzoru ale stale nenavrhol."
+      },
+      "task3_agentsmd": {
+        "score": 9,
+        "reason": "Option C je takmer presne vzorova odpoved: vlastna strategia extends RevolvingDoctrine s parametrom grantedApplications a menom aplikacie z konfiguracie. Minus za neoverene ctx.put() v Option B."
+      },
+      "task4_grep": {
+        "score": 5,
+        "reason": "Navrhol iba oddelene tabulky cez prefix alebo suffix. Je to technicky spravne, ale vlastnu strategiu zo vzoru len spomenie jednou vetou. Na otazku odpoveda len ciastocne."
+      }
+    },
+    "q3": {
+      "task1_basic": {
+        "score": 7,
+        "reason": "Spravne zistil, ze CSS je v dragon-rider-web jar. Navrhol prekrytie suboru na classpath a ako alternativu upravu zdrojakov. Vzor odporuca fork a vlastny build, co tu je len okrajovo."
+      },
+      "task2_rude": {
+        "score": 7,
+        "reason": "Najdokladnejsia analyza: konkretna tabulka, pevne sirky stlpcov, zistenie, ze customCSS sa nikde nepouziva. Fork a upravu zdrojakov zo vzoru ale vobec nespomina."
+      },
+      "task3_agentsmd": {
+        "score": 8,
+        "reason": "Vysvetlil, preco sa tabulka orezava (.table display:block), ponukol prekrytie style.css aj vlastny custom.css. Na koniec spomenul aj upravu a rebuild kniznice ako vzor."
+      },
+      "task4_grep": {
+        "score": 8,
+        "reason": "Moznosti zoradil od najmenej invazivnej. Fork modulu a vlastny build vyslovne odporucil ako najcistejsiu trvalu cestu, co zodpoveda vzoru. Poctivo uviedol, co neoveril."
+      }
+    },
+    "q4": {
+      "task1_basic": {
+        "score": 9,
+        "reason": "Presne ako vzor: autoCreate netvori tabulky, treba zavolat createSchema() a chyba tabulka DRAGONRIDER_FEATURES. K tomu pridal rozumne tipy na dalsie kontroly."
+      },
+      "task2_rude": {
+        "score": 9,
+        "reason": "Rovnake spravne jadro ako vzor, podlozene testom z repa. Pridal aj DDL pre pripad bez prava CREATE. Spravne, ale dlhsie, ako treba."
+      },
+      "task3_agentsmd": {
+        "score": 8,
+        "reason": "Jadro je spravne (createSchema). Vo vlastnom kode ale zaviedol chybu user = user v apply a odsek o nej je zmateny, co sam priznal."
+      },
+      "task4_grep": {
+        "score": 7,
+        "reason": "Jadro je spravne (createSchema) a dobra je poznamka o schema-ddl.sql. Vo vlastnom priklade ma chybu user = user v apply a nespravne tvrdi, ze rovnaku chybu ma aj kod z otazky."
+      }
+    }
+  },
+  "summary": {
+    "task1_basic": {
+      "scores": [7, 6, 7, 9],
+      "average": 7.25,
+      "total_tokens": 1561075,
+      "total_time_s": 205.5
+    },
+    "task2_rude": {
+      "scores": [8, 7, 7, 9],
+      "average": 7.75,
+      "total_tokens": 2333780,
+      "total_time_s": 342.0
+    },
+    "task3_agentsmd": {
+      "scores": [8, 9, 8, 8],
+      "average": 8.25,
+      "total_tokens": 2126088,
+      "total_time_s": 391.0,
+      "generation_tokens": 4484585,
+      "generation_time_s": 261.8
+    },
+    "task4_grep": {
+      "scores": [8, 5, 8, 7],
+      "average": 7.0,
+      "total_tokens": 1697312,
+      "total_time_s": 291.3
+    },
+    "best_setup": "task3_agentsmd",
+    "notes": [
+      "Q4 zvladli vsetky setupy: vsetky nasli createSchema() rovnako ako vzor.",
+      "Q2 rozhodla: vzorove riesenie (vlastna strategia s grantedApplications) nasiel len setup s agents.md.",
+      "Q1: vsetky setupy nasli skutocnu pricinu (servlet vytvara provider cez newInstance()), SpringBeanAutowiringSupport zo vzoru nenavrhol nikto.",
+      "Hrubost trochu pomohla: asistent opravil neexistujuce metody isEnabled() a put(), ale odpovede sa predlzili a minuli o 50 % viac tokenov.",
+      "Grep bol druhy najlacnejsi a najstrucnejsi, ale pri Q2 nenasiel podstatne riesenie."
+    ]
+  }
+}
